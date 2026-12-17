@@ -11,7 +11,7 @@ public:
     RCLCPP_INFO_STREAM(this->get_logger(), "image_test_pub start");
 
     // create publisher
-    rclcpp::QoS qos{ 10 };
+    rclcpp::QoS qos{10};
     qos.transient_local();
     pub_ = this->create_publisher<dmabuf_transport::type::Image>("image", qos);
 
@@ -26,7 +26,7 @@ public:
         RCLCPP_ERROR(rclcpp::get_logger("image_test"), "dma buffer alloc failed");
       }
 
-      char mock_data[1024]{ "this is test data" };
+      char mock_data[1024]{"this is test data"};
 
       if (!dmabuf->set_data(mock_data, 1024)) {
         RCLCPP_ERROR(rclcpp::get_logger("image_test"), "save data to dma buffer failed");
@@ -54,7 +54,7 @@ public:
   {
     RCLCPP_INFO_STREAM(this->get_logger(), "image_test_sub start");
 
-    rclcpp::QoS qos{ 10 };
+    rclcpp::QoS qos{10};
     qos.transient_local();
 
     sub_ = this->create_subscription<dmabuf_transport::type::Image>(
