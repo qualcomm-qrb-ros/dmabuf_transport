@@ -24,6 +24,7 @@ public:
       auto dmabuf = lib_mem_dmabuf::DmaBuffer::alloc(1024, "/dev/dma_heap/system");
       if (dmabuf == nullptr) {
         RCLCPP_ERROR(rclcpp::get_logger("point_cloud2_test"), "dma buffer alloc failed");
+        return;
       }
 
       char mock_data[1024]{"this is test data"};

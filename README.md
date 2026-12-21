@@ -172,3 +172,25 @@ Thanks to all our contributors who have helped make this project better!
 ## 📜 License
 
 Project is licensed under the [BSD-3-Clause](https://spdx.org/licenses/BSD-3-Clause.html) License. See [LICENSE](./LICENSE) for the full license text.
+
+## Automated tests and manual DMA examples
+
+After building and sourcing the workspace, run:
+
+```bash
+colcon test --packages-select dmabuf_transport --return-code-on-test-failure
+colcon test-result --verbose
+```
+
+The automated tests check absent-buffer handling and bounded intra-process
+ownership transfer for Image and PointCloud2. The ownership tests use a sentinel
+buffer object and do not allocate, map or synchronize a kernel DMA buffer.
+They therefore run without `/dev/dma_heap/system` or QNN, and do not establish
+hardware DMA correctness or performance.
+
+The `dmabuf_transport_image_test_pub/sub` and
+`dmabuf_transport_point_cloud2_test_pub/sub` executables remain available when
+`BUILD_TESTING` is enabled. They are manual examples, not GTests: run each pair
+on a device with `/dev/dma_heap/system`, using `ros2 run dmabuf_transport <executable>`,
+and stop them with Ctrl+C. Actual DMA payload transfer still requires target-device
+validation.

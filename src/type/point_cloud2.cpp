@@ -18,12 +18,12 @@ void rclcpp::TypeAdapter<dmabuf_transport::type::PointCloud2,
   destination.row_step = source.row_step;
   destination.is_dense = source.is_dense;
 
-  destination.data.resize(source.dmabuf->size());
-
   if (source.dmabuf == nullptr || source.dmabuf->fd() <= 0) {
     RCLCPP_ERROR(rclcpp::get_logger("dmabuf_transport"), "point_cloud2: dmabuf is null");
     return;
   }
+
+  destination.data.resize(source.dmabuf->size());
 
   if (!(source.dmabuf->map() && source.dmabuf->sync_start())) {
     RCLCPP_ERROR(rclcpp::get_logger("dmabuf_transport"), "point_cloud2: dmabuf mmap failed");
