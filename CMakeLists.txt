@@ -31,26 +31,27 @@ ament_auto_add_library(${PROJECT_NAME} SHARED
 if(BUILD_TESTING)
   find_package(ament_cmake_gtest REQUIRED)
 
-  ament_auto_add_gtest(${PROJECT_NAME}_image_test_pub
-    test/image_test.cpp
+  ament_auto_add_executable(${PROJECT_NAME}_image_test_pub
+    examples/image_pub_sub.cpp
   )
   target_compile_definitions(${PROJECT_NAME}_image_test_pub PRIVATE "-DTEST_PUBLISHER")
 
-  ament_auto_add_gtest(${PROJECT_NAME}_image_test_sub
-    test/image_test.cpp
+  ament_auto_add_executable(${PROJECT_NAME}_image_test_sub
+    examples/image_pub_sub.cpp
   )
   target_compile_definitions(${PROJECT_NAME}_image_test_sub PRIVATE "-DTEST_SUBSCRIBER")
 
-  ament_auto_add_gtest(${PROJECT_NAME}_point_cloud2_test_pub
-    test/point_cloud2_test.cpp
+  ament_auto_add_executable(${PROJECT_NAME}_point_cloud2_test_pub
+    examples/point_cloud2_pub_sub.cpp
   )
   target_compile_definitions(${PROJECT_NAME}_point_cloud2_test_pub PRIVATE "-DTEST_PUBLISHER")
 
-  ament_auto_add_gtest(${PROJECT_NAME}_point_cloud2_test_sub
-    test/point_cloud2_test.cpp
+  ament_auto_add_executable(${PROJECT_NAME}_point_cloud2_test_sub
+    examples/point_cloud2_pub_sub.cpp
   )
   target_compile_definitions(${PROJECT_NAME}_point_cloud2_test_sub PRIVATE "-DTEST_SUBSCRIBER")
 
+  ament_auto_add_gtest(${PROJECT_NAME}_adapter_test test/adapter_test.cpp TIMEOUT 20)
 endif()
 
 ament_auto_package()
